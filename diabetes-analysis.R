@@ -217,6 +217,8 @@ cor.test(df$Age, df$Pregnancies, method = "pearson")
 #Moving to Inferential statistics
 #Before we continue, I'll create a clean version of the dataset
 #I will remove the zeros we identified earlier as not plausible, and the NA values
+library(tidyr)
+
 clean_df <- df %>%
   mutate(
     Glucose = na_if(Glucose, 0),
@@ -229,7 +231,7 @@ clean_df <- df %>%
 nrow(clean_df)
 
 #Checking if glucose/pregnancies medians differ significantly between diabetes groups (if they are associated)
-#Since EDA showed both are not normally distrbuted, we'll use a nonparametric test
+#Since EDA showed both are not normally distributed, we'll use a nonparametric test
 wilcox.test(Glucose ~ Outcome, data = clean_df)
 wilcox.test(Pregnancies ~ Outcome, data = clean_df)
 
@@ -292,7 +294,6 @@ pairwise.prop.test(
 )
 
 #Running the Fisher's exact test for the BMI group variable
-#First installing the necessary library
 fisher.test(tab2)
 
 #Checking if age is a factor in the pregnancy<>Diabetes association via boxplot
@@ -329,6 +330,7 @@ library(dplyr)
 library(ggplot2)
 install.packages("corrplot")
 library(corrplot)
+
 
 
   
